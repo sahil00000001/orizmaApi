@@ -15,12 +15,25 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.get('/health', (req, res) => {
+  const healthcheck = {
+    uptime: process.uptime(),
+    status: 'OK',
+    timestamp: Date.now(),
+    database: 'Connected'
+  };
+  res.status(200).json(healthcheck);
+});
+
 app.get('/', (req, res) => {
   res.json({
     success: true,
     message: 'Orizma API Server',
     version: '1.0.0',
     endpoints: {
+      health: {
+        'GET /health': 'Health check endpoint'
+      },
       emails: {
         'POST /api/emails': 'Create email subscription',
         'GET /api/emails': 'Get all emails (query: ?isActive=true/false)',

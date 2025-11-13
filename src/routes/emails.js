@@ -80,7 +80,8 @@ router.get('/', async (req, res) => {
 
 router.delete('/:email', async (req, res) => {
   try {
-    const email = await Email.findOneAndDelete({ email: req.params.email });
+    const emailAddress = req.params.email.toLowerCase().trim();
+    const email = await Email.findOneAndDelete({ email: emailAddress });
 
     if (!email) {
       return res.status(404).json({
