@@ -1,0 +1,98 @@
+db.createCollection("orizma-emails", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["email", "subscribedAt", "isActive"],
+      properties: {
+        email: {
+          bsonType: "string",
+          pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+          description: "must be a valid email and is required"
+        },
+        subscribedAt: {
+          bsonType: "date",
+          description: "must be a date and is required"
+        },
+        isActive: {
+          bsonType: "bool",
+          description: "must be a boolean and is required"
+        },
+        source: {
+          bsonType: "string",
+          description: "optional source field"
+        },
+        name: {
+          bsonType: "string",
+          description: "optional name field"
+        }
+      }
+    }
+  }
+})
+{ ok: 1 }
+
+db["orizma-emails"].createIndex({ email: 1 }, { unique: true })
+email_1
+db.createCollection("orizma-reviews", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["productId", "rating", "comment", "userName", "createdAt", "status"],
+      properties: {
+        productId: {
+          bsonType: "string",
+          description: "must be a string and is required"
+        },
+        rating: {
+          bsonType: "int",
+          minimum: 1,
+          maximum: 5,
+          description: "must be an integer between 1-5 and is required"
+        },
+        title: {
+          bsonType: "string",
+          description: "optional review title"
+        },
+        comment: {
+          bsonType: "string",
+          description: "must be a string and is required"
+        },
+        userName: {
+          bsonType: "string",
+          description: "must be a string and is required"
+        },
+        userEmail: {
+          bsonType: "string",
+          description: "optional user email"
+        },
+        createdAt: {
+          bsonType: "date",
+          description: "must be a date and is required"
+        },
+        status: {
+          bsonType: "string",
+          enum: ["pending", "approved", "rejected"],
+          description: "must be one of the enum values and is required"
+        },
+        isVerified: {
+          bsonType: "bool",
+          description: "optional verified flag"
+        },
+        helpfulCount: {
+          bsonType: "int",
+          description: "optional helpful count"
+        }
+      }
+    }
+  }
+})
+{ ok: 1 }
+
+db["orizma-reviews"].createIndex({ productId: 1 })
+db["orizma-reviews"].createIndex({ createdAt: -1 })
+db["orizma-reviews"].createIndex({ status: 1 })
+status_1
+show collections
+orizma-emails
+orizma-reviews
+Atlas atlas-11pbrx-shard-0 [primary] orizma
